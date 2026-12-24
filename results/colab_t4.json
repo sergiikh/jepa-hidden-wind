@@ -1,0 +1,297 @@
+{
+ "note": "Colab T4, 8000 steps, 24 Dec 2026. A = same as training, B = new doors, C = stronger wind. The last run (plain JEPA, same scene in every game) was cut off before the test; on 24 dev pairs: 0% hits, real frame 4 found 79.2%.",
+ "trial on dev, 3000 steps": {
+  "jepa+action": {
+   "hits %": 44.92,
+   "95% interval": [
+    40.6,
+    49.2
+   ],
+   "median px": 3.17,
+   "sensitivity": 0.62,
+   "guessed/true strength": 0.89,
+   "hits, familiar positions %": 44.92,
+   "hits, new positions %": null,
+   "real frame 4 found %": 100.0,
+   "choice %": 98.83
+  },
+  "jepa+diff": {
+   "hits %": 99.8,
+   "95% interval": [
+    99.4,
+    100.0
+   ],
+   "median px": 0.49,
+   "sensitivity": 0.98,
+   "guessed/true strength": 1.0,
+   "hits, familiar positions %": 99.8,
+   "hits, new positions %": null,
+   "real frame 4 found %": 100.0,
+   "choice %": 100.0
+  }
+ },
+ "direct-0": {
+  "A": {
+   "hits %": 100.0,
+   "95% interval": [
+    100.0,
+    100.0
+   ],
+   "median px": 0.11,
+   "sensitivity": 1.0,
+   "guessed/true strength": 1.0,
+   "hits, familiar positions %": 100.0,
+   "hits, new positions %": null,
+   "real frame 4 found %": null,
+   "choice %": null
+  },
+  "B": {
+   "hits %": 100.0,
+   "95% interval": [
+    100.0,
+    100.0
+   ],
+   "median px": 0.13,
+   "sensitivity": 1.0,
+   "guessed/true strength": 1.0,
+   "hits, familiar positions %": 100.0,
+   "hits, new positions %": null,
+   "real frame 4 found %": null,
+   "choice %": null
+  },
+  "C": {
+   "hits %": 41.6,
+   "95% interval": [
+    35.7,
+    47.5
+   ],
+   "median px": 3.7,
+   "sensitivity": 0.28,
+   "guessed/true strength": 0.84,
+   "hits, familiar positions %": 61.18,
+   "hits, new positions %": 22.18,
+   "real frame 4 found %": null,
+   "choice %": null
+  }
+ },
+ "direct-1": {
+  "A": {
+   "hits %": 100.0,
+   "95% interval": [
+    100.0,
+    100.0
+   ],
+   "median px": 0.1,
+   "sensitivity": 1.0,
+   "guessed/true strength": 1.0,
+   "hits, familiar positions %": 100.0,
+   "hits, new positions %": null,
+   "real frame 4 found %": null,
+   "choice %": null
+  },
+  "B": {
+   "hits %": 100.0,
+   "95% interval": [
+    100.0,
+    100.0
+   ],
+   "median px": 0.14,
+   "sensitivity": 0.99,
+   "guessed/true strength": 1.0,
+   "hits, familiar positions %": 100.0,
+   "hits, new positions %": null,
+   "real frame 4 found %": null,
+   "choice %": null
+  },
+  "C": {
+   "hits %": 36.91,
+   "95% interval": [
+    31.2,
+    42.4
+   ],
+   "median px": 4.24,
+   "sensitivity": 0.25,
+   "guessed/true strength": 0.82,
+   "hits, familiar positions %": 56.08,
+   "hits, new positions %": 17.9,
+   "real frame 4 found %": null,
+   "choice %": null
+  }
+ },
+ "jepa+diff-1": {
+  "A": {
+   "hits %": 98.44,
+   "95% interval": [
+    97.3,
+    99.4
+   ],
+   "median px": 0.37,
+   "sensitivity": 0.99,
+   "guessed/true strength": 1.0,
+   "hits, familiar positions %": 98.44,
+   "hits, new positions %": null,
+   "real frame 4 found %": 99.61,
+   "choice %": 100.0
+  },
+  "B": {
+   "hits %": 99.61,
+   "95% interval": [
+    99.0,
+    100.0
+   ],
+   "median px": 0.42,
+   "sensitivity": 0.99,
+   "guessed/true strength": 1.0,
+   "hits, familiar positions %": 99.61,
+   "hits, new positions %": null,
+   "real frame 4 found %": 99.41,
+   "choice %": 100.0
+  },
+  "C": {
+   "hits %": 31.64,
+   "95% interval": [
+    26.4,
+    37.1
+   ],
+   "median px": 4.78,
+   "sensitivity": 0.12,
+   "guessed/true strength": 0.79,
+   "hits, familiar positions %": 51.76,
+   "hits, new positions %": 11.67,
+   "real frame 4 found %": 99.61,
+   "choice %": 98.24
+  }
+ },
+ "jepa+diff-2": {
+  "A": {
+   "hits %": 96.48,
+   "95% interval": [
+    94.7,
+    98.0
+   ],
+   "median px": 0.47,
+   "sensitivity": 1.0,
+   "guessed/true strength": 1.0,
+   "hits, familiar positions %": 96.48,
+   "hits, new positions %": null,
+   "real frame 4 found %": 97.27,
+   "choice %": 100.0
+  },
+  "B": {
+   "hits %": 96.88,
+   "95% interval": [
+    95.5,
+    98.2
+   ],
+   "median px": 0.5,
+   "sensitivity": 0.99,
+   "guessed/true strength": 1.0,
+   "hits, familiar positions %": 96.88,
+   "hits, new positions %": null,
+   "real frame 4 found %": 97.66,
+   "choice %": 100.0
+  },
+  "C": {
+   "hits %": 25.59,
+   "95% interval": [
+    20.5,
+    30.5
+   ],
+   "median px": 5.32,
+   "sensitivity": 0.1,
+   "guessed/true strength": 0.78,
+   "hits, familiar positions %": 41.57,
+   "hits, new positions %": 9.73,
+   "real frame 4 found %": 98.83,
+   "choice %": 96.68
+  }
+ },
+ "jepa+diff-3": {
+  "A": {
+   "hits %": 98.44,
+   "95% interval": [
+    97.5,
+    99.4
+   ],
+   "median px": 0.34,
+   "sensitivity": 0.99,
+   "guessed/true strength": 1.0,
+   "hits, familiar positions %": 98.44,
+   "hits, new positions %": null,
+   "real frame 4 found %": 98.83,
+   "choice %": 100.0
+  },
+  "B": {
+   "hits %": 99.22,
+   "95% interval": [
+    98.4,
+    99.8
+   ],
+   "median px": 0.41,
+   "sensitivity": 0.99,
+   "guessed/true strength": 1.0,
+   "hits, familiar positions %": 99.22,
+   "hits, new positions %": null,
+   "real frame 4 found %": 99.41,
+   "choice %": 100.0
+  },
+  "C": {
+   "hits %": 22.46,
+   "95% interval": [
+    17.8,
+    27.7
+   ],
+   "median px": 6.19,
+   "sensitivity": 0.03,
+   "guessed/true strength": 0.75,
+   "hits, familiar positions %": 38.82,
+   "hits, new positions %": 6.23,
+   "real frame 4 found %": 99.8,
+   "choice %": 95.12
+  }
+ },
+ "jepa-0": {
+  "A": {
+   "hits %": 0.2,
+   "95% interval": [
+    0.0,
+    0.6
+   ],
+   "median px": 37.04,
+   "sensitivity": 0.0,
+   "guessed/true strength": 0.0,
+   "hits, familiar positions %": 0.2,
+   "hits, new positions %": null,
+   "real frame 4 found %": 98.24,
+   "choice %": 49.8
+  },
+  "B": {
+   "hits %": 0.39,
+   "95% interval": [
+    0.0,
+    1.0
+   ],
+   "median px": 37.12,
+   "sensitivity": 0.01,
+   "guessed/true strength": 0.0,
+   "hits, familiar positions %": 0.39,
+   "hits, new positions %": null,
+   "real frame 4 found %": 98.83,
+   "choice %": 50.0
+  },
+  "C": {
+   "hits %": 0.2,
+   "95% interval": [
+    0.0,
+    0.6
+   ],
+   "median px": 43.85,
+   "sensitivity": -0.01,
+   "guessed/true strength": 0.0,
+   "hits, familiar positions %": 0.39,
+   "hits, new positions %": 0.0,
+   "real frame 4 found %": 97.85,
+   "choice %": 50.0
+  }
+ }
+}

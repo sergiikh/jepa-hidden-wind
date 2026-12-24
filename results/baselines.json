@@ -1,0 +1,50 @@
+{
+ "A": {
+  "no wind": 0.0,
+  "repeat the seen push": 0.0,
+  "copy frame 0": 11.9,
+  "right direction, strength 18 (largest in training)": 25.0,
+  "best constant strength, tuned on the test": 55.5,
+  "without frame 0: push from distance to door, limits tuned on the test": 56.8,
+  "nearest training example by image": 41.6,
+  "nearest training example by exact positions": 59.6,
+  "linear formulas": {
+   "frame 1 + frame 3 + door": 33.6,
+   "frame 1 + frame 2 + frame 3 + door": 33.6,
+   "frame 1 + frame 2 + approach action + door": 33.6
+  },
+  "the rule, given all needed frames": 100.0
+ },
+ "B": {
+  "no wind": 0.0,
+  "repeat the seen push": 0.0,
+  "copy frame 0": 11.7,
+  "right direction, strength 18 (largest in training)": 24.6,
+  "best constant strength, tuned on the test": 53.1,
+  "without frame 0: push from distance to door, limits tuned on the test": 52.7,
+  "nearest training example by image": 45.3,
+  "nearest training example by exact positions": 61.3,
+  "linear formulas": {
+   "frame 1 + frame 2 + frame 3 + door": 29.9,
+   "frame 1 + frame 2 + approach action + door": 29.9,
+   "frame 1 + frame 3 + approach action + door": 29.9
+  },
+  "the rule, given all needed frames": 100.0
+ },
+ "C": {
+  "no wind": 0.0,
+  "repeat the seen push": 0.0,
+  "copy frame 0": 1.4,
+  "right direction, strength 18 (largest in training)": 7.4,
+  "best constant strength, tuned on the test": 48.4,
+  "without frame 0: push from distance to door, limits tuned on the test": 53.9,
+  "nearest training example by image": 0.4,
+  "nearest training example by exact positions": 0.8,
+  "linear formulas": {
+   "frame 1 + frame 3 + door": 23.4,
+   "frame 1 + frame 2 + frame 3 + door": 23.0,
+   "frame 1 + frame 2 + approach action + door": 23.0
+  },
+  "the rule, given all needed frames": 100.0
+ }
+}
