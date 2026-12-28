@@ -2,7 +2,7 @@
 
 I built a small game to check one thing: when a model predicts what happens next, did it work out the hidden rule, or would a simple shortcut do just as well?
 
-**Short answer.** A small JEPA with one extra loss predicted the landing spot correctly in 96 to 100% of cases for the wind strengths it was trained on, also with doors in new positions. It failed on stronger wind. The same network trained directly on ball positions didn't either.
+**Short answer.** A small JEPA with one extra loss predicted the landing spot correctly in 96 to 100% of cases for the wind strengths it was trained on, also with doors in new positions. It failed on stronger wind. The same network trained directly on ball positions failed there too. When I then trained the JEPA on weak and very strong wind, it handled the wind in between, which it had never seen, in 87 to 92% of cases.
 
 ## Why I started
 
@@ -50,9 +50,32 @@ The model never gets absolute ball positions, but it does get the size and direc
 
 A JEPA predicts features, not positions. To read its answer I draw the ball at many points of the scene, encode each picture, and take the point whose features are closest to the prediction. On real final frames this finds the ball 97 to 100% of the time.
 
+## A follow-up: can it fill a gap?
+
+In the game above the model knew only weak wind and stalled on anything stronger. So I trained it on both ends, weak wind (6 to 18 pixels) and very strong wind (36 to 48), and tested it on the wind in between (20 to 34), which it never saw.
+
+![Guessed wind strength against the true one](gap.png)
+
+Everything except the wind strength is identical between the training sets. The doors sit closer to the middle here so that the strongest wind keeps the ball on the board, and I retrained the weak-wind model on the same doors. The rules for reading the result were again written before the training.
+
+| Trained on | Weak, 6 to 18 | **In between, 20 to 34** | Very strong, 36 to 48 |
+|---|---|---|---|
+| JEPA + frame-difference loss, weak only, 3 runs | 98.6 / 97.5 / 98.6 | 24.2 / 25.8 / 24.8 | 0 / 0 / 0 |
+| **JEPA + frame-difference loss, both ends, 3 runs** | 99.0 / 98.8 / 99.4 | **91.2 / 87.3 / 92.4** | 99.6 / 99.4 / 99.2 |
+| JEPA + frame-difference loss, all strengths, 1 run | 99.2 | 99.6 | 98.6 |
+| Network trained on ball positions, weak only, 1 run | 100 | 44.0 | 0 |
+| Network trained on ball positions, both ends, 1 run | 100 | 100 | 100 |
+
+- **It fills the gap.** It doesn't jump to the nearest strength it knows, which would score 17%. The best shortcut I know without frame 1, tuned on the test, gets 61%. In every 2-pixel band its median guess stays within half a pixel of the true strength.
+- **The gap still costs something.** In the middle of it (24 to 30 pixels) the JEPA scores 81 to 86%. The one run trained on all strengths gets 100% there.
+- **This isn't special to JEPA.** The network trained on ball positions fills the same gap with no errors at all.
+- **It isn't surprising either.** Networks are usually better between their training examples than outside them, and in exact coordinates this rule is linear. For me it mostly explains the earlier failure: the model could use the wind, it just hadn't seen enough of its range.
+
+I tried one gap of one width. I didn't test wind above 48 pixels.
+
 ## Limits
 
-One toy game, small networks, one set of hyperparameters, a free Colab GPU. Only one run of the plain JEPA. A last run, a plain JEPA with the same colours in every game, was cut off before the test. On 24 validation pairs it was at 0% too, but there my way of reading the answer found the ball in only 79% of real final frames, so I don't count that run. None of this says anything about large JEPA models.
+One toy game, small networks, one set of hyperparameters, a free Colab GPU. Only one run of the plain JEPA. In the first experiment a last run, a plain JEPA with the same colours in every game, was cut off before the test. On 24 validation pairs it was at 0% too, but there my way of reading the answer found the ball in only 79% of real final frames, so I don't count that run. None of this says anything about large JEPA models.
 
 ## Run it
 
@@ -61,8 +84,9 @@ pip install torch numpy
 python wind.py --baselines   # simple baselines and shortcut formulas, no training
 python wind.py --quick       # checks that the script runs, about a minute on a CPU
 python wind.py               # full run, 2 to 3 hours on a free Colab T4
+python gap.py                # the follow-up, about 3 hours; also takes --baselines and --quick
 ```
 
-If a full run is interrupted, start it again in the same folder and it skips the models it has finished. All numbers from my run are in `results/`. The code counts frames from 0, the text above from 1.
+If either full run is interrupted, start it again in the same folder and it skips the models it has finished. All numbers from my run are in `results/`. The code counts frames from 0, the text above from 1.
 
 I built this with AI assistants, which wrote the code and reviewed the design.
