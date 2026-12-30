@@ -2,7 +2,7 @@
 
 I built a small game to check one thing: when a model predicts what happens next, did it work out the hidden rule, or would a simple shortcut do just as well?
 
-**Short answer.** A small JEPA with one extra loss predicted the landing spot correctly in 96 to 100% of cases for the wind strengths it was trained on, also with doors in new positions. It failed on stronger wind. The same network trained directly on ball positions failed there too. When I then trained the JEPA on weak and very strong wind, it handled the wind in between, which it had never seen, in 87 to 92% of cases.
+**Short answer.** A small JEPA with one extra loss predicted the landing spot correctly in 96 to 100% of cases for the wind strengths it was trained on, also with doors in new positions. It failed on stronger wind. The same network trained directly on ball positions failed there too. When I then trained the JEPA on weak and very strong wind, it handled the wind in between, which it had never seen, in 87 to 92% of cases. A model that already knew only weak wind needed about a thousand games with stronger wind to catch up. Ten barely changed anything.
 
 ## Why I started
 
@@ -73,6 +73,48 @@ Everything except the wind strength is identical between the training sets. The 
 
 I tried one gap of one width. I didn't test wind above 48 pixels.
 
+## How many examples does it need, and which ones?
+
+In practice you usually have a trained model and a few examples of the rare case. So I took one JEPA that knew only weak wind (6 to 18) and trained copies of it a little longer (1,500 steps on top of its 8,000). A quarter of every batch was new games with stronger wind, repeated many times, and the rest was weak wind so it wouldn't forget. The forecast and the rules for reading the result were written before each run.
+
+**How many.** The new games are spread evenly over 20 to 34 pixels.
+
+![Share of correct answers against the number of new games](count.png)
+
+| New games | Correct on 20 to 34, 3 repeats | Best shortcut without frame 1 that uses only these games |
+|---|---|---|
+| 0 | 19.7 (1 run) | |
+| 10 | 23.1 / 25.0 / 23.1 | 41 |
+| 30 | 33.4 / 32.4 / 27.7 | 46 |
+| 100 | 49.2 / 54.5 / 49.8 | 51 |
+| 300 | 74.0 / 79.1 / 76.2 | 51 |
+| **1,000** | **93.0 / 94.1 / 94.0** | 52 |
+| 16,384 | 98.4 (1 run) | |
+
+- **A thousand games were enough, 300 were not** (my bar was 80%). The forecast said 300.
+- **Up to 100 games the model doesn't beat a simple shortcut.** The games do contain something useful, but this way of training doesn't get it out.
+- **It didn't forget weak wind.** That stayed at 99 to 100% everywhere.
+- **The mistakes sit at the top of the range.** With 300 games the guesses are right up to about 27 pixels, and 31 to 33 gets guessed as about 29.
+- **It still doesn't go past what it was shown.** On 36 to 48 pixels it scores 5 to 7% after a thousand games.
+
+**Which ones.** The mistakes at the top made me wonder if the same 300 games would be better spent there. Between the four sets below only the wind strength differs. This was a separate session with a newly trained starting model, which scored 23.8% on 20 to 34.
+
+![Share of correct answers by wind strength for three ways to choose 300 games](which.png)
+
+| 300 new games with strength | Correct on 20 to 34, 3 repeats | Jumping to the nearest strength it knows |
+|---|---|---|
+| Spread, 20 to 34 | 75.4 / 80.3 / 78.1 | 100 |
+| Upper half, 27 to 34 | 81.8 / 87.3 / 86.7 | 78 |
+| Edge only, 30 to 34 | 82.6 / 87.3 / 86.9 | 60 |
+| Beyond the edge, 36 to 48 | 45.9 / 42.4 / 44.1 | 17 |
+
+- **The edge looks a bit better, but it missed my bar.** Repeat by repeat it gained 7.2, 7.0 and 8.8 points. I had asked for a median of at least 8, so by my own rule this counts as no clear difference. The upper half gives almost the same gain.
+- **The gain is all at the top.** On 30 to 34 the edge set gets 81% against 47% for the spread one (medians), and it loses a few points below that.
+- **It fills the gap again.** The edge set has nothing between 18 and 30, and on 24 to 30 the model still gets 78 to 86%.
+- **Going past the range is worse.** Games with 36 to 48 pixels help much less than games from the range I test on, and the model starts to overshoot.
+
+I can't say why the edge helps. Stronger wind also puts the ball in new places, and almost the whole gain is in those places, so it may be learning the places and not the strength. A thousand is an upper limit for this one way of training: I didn't try anything between 300 and 1,000, or other recipes. All repeats within each experiment start from the same base model.
+
 ## Limits
 
 One toy game, small networks, one set of hyperparameters, a free Colab GPU. Only one run of the plain JEPA. In the first experiment a last run, a plain JEPA with the same colours in every game, was cut off before the test. On 24 validation pairs it was at 0% too, but there my way of reading the answer found the ball in only 79% of real final frames, so I don't count that run. None of this says anything about large JEPA models.
@@ -85,8 +127,10 @@ python wind.py --baselines   # simple baselines and shortcut formulas, no traini
 python wind.py --quick       # checks that the script runs, about a minute on a CPU
 python wind.py               # full run, 2 to 3 hours on a free Colab T4
 python gap.py                # the follow-up, about 3 hours; also takes --baselines and --quick
+python examples.py count     # how many examples, about 2 hours; also takes --baselines and --quick
+python examples.py which     # which examples, about 1.5 hours; same options
 ```
 
-If either full run is interrupted, start it again in the same folder and it skips the models it has finished. All numbers from my run are in `results/`. The code counts frames from 0, the text above from 1.
+If a full run is interrupted, start it again in the same folder and it skips the models it has finished. `examples.py` needs `gap.py` next to it. All numbers from my run are in `results/`. The code counts frames from 0, the text above from 1.
 
 I built this with AI assistants, which wrote the code and reviewed the design.

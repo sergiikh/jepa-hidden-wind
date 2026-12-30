@@ -1,0 +1,263 @@
+{
+ "note": "Colab T4, 29 Dec 2026, one session, selected fields. A = 6-18 px, M = 20-34 px, S = 36-48 px. The script ran with Ukrainian labels; examples.py is its translation. A new base with the same settings as in examples_count_t4.json, then 1500 steps with 300 new games.",
+ "base, weak only": {
+  "A": {
+   "hits": 99.22
+  },
+  "M": {
+   "hits": 23.83,
+   "hits 20-24": 77.7,
+   "hits 24-30": 3.57,
+   "hits 30-34": 0.0,
+   "sensitivity": 0.03,
+   "choice": 95.9,
+   "real frame 4": 99.8,
+   "hits, familiar positions": 38.34,
+   "hits, new positions": 9.65,
+   "median guess at 21, 23 ... 33 px": [19.5, 20.5, 20.5, 21.0, 21.5, 20.5, 20.5]
+  },
+  "S": {
+   "hits": 0.0
+  }
+ },
+ "edge, N=300, repeat 1": {
+  "A": {
+   "hits": 99.22
+  },
+  "M": {
+   "hits": 82.62,
+   "hits 20-24": 93.92,
+   "hits 24-30": 78.06,
+   "hits 30-34": 77.98,
+   "sensitivity": 0.75,
+   "choice": 99.22,
+   "real frame 4": 99.61,
+   "hits, familiar positions": 83.79,
+   "hits, new positions": 81.47,
+   "median guess at 21, 23 ... 33 px": [21.5, 24.0, 26.5, 28.5, 29.5, 31.5, 31.5]
+  },
+  "S": {
+   "hits": 1.76
+  }
+ },
+ "spread, N=300, repeat 1": {
+  "A": {
+   "hits": 99.02
+  },
+  "M": {
+   "hits": 75.39,
+   "hits 20-24": 97.3,
+   "hits 24-30": 84.69,
+   "hits 30-34": 45.24,
+   "sensitivity": 0.65,
+   "choice": 99.22,
+   "real frame 4": 99.61,
+   "hits, familiar positions": 84.98,
+   "hits, new positions": 66.02,
+   "median guess at 21, 23 ... 33 px": [21.0, 23.5, 25.5, 27.0, 27.5, 29.5, 30.0]
+  },
+  "S": {
+   "hits": 1.17
+  }
+ },
+ "edge, N=300, repeat 2": {
+  "A": {
+   "hits": 98.44
+  },
+  "M": {
+   "hits": 87.3,
+   "hits 20-24": 93.92,
+   "hits 24-30": 86.22,
+   "hits 30-34": 82.74,
+   "sensitivity": 0.87,
+   "choice": 99.8,
+   "real frame 4": 99.8,
+   "hits, familiar positions": 88.93,
+   "hits, new positions": 85.71,
+   "median guess at 21, 23 ... 33 px": [21.5, 24.0, 26.5, 29.0, 30.0, 31.0, 31.5]
+  },
+  "S": {
+   "hits": 3.71
+  }
+ },
+ "spread, N=300, repeat 2": {
+  "A": {
+   "hits": 98.05
+  },
+  "M": {
+   "hits": 80.27,
+   "hits 20-24": 96.62,
+   "hits 24-30": 87.76,
+   "hits 30-34": 57.14,
+   "sensitivity": 0.72,
+   "choice": 99.61,
+   "real frame 4": 99.8,
+   "hits, familiar positions": 85.77,
+   "hits, new positions": 74.9,
+   "median guess at 21, 23 ... 33 px": [21.0, 23.5, 25.0, 27.5, 28.5, 30.0, 29.8]
+  },
+  "S": {
+   "hits": 2.15
+  }
+ },
+ "edge, N=300, repeat 3": {
+  "A": {
+   "hits": 99.02
+  },
+  "M": {
+   "hits": 86.91,
+   "hits 20-24": 95.27,
+   "hits 24-30": 85.71,
+   "hits 30-34": 80.95,
+   "sensitivity": 0.82,
+   "choice": 99.61,
+   "real frame 4": 99.61,
+   "hits, familiar positions": 88.93,
+   "hits, new positions": 84.94,
+   "median guess at 21, 23 ... 33 px": [21.5, 24.0, 27.0, 29.0, 29.5, 31.0, 31.5]
+  },
+  "S": {
+   "hits": 2.54
+  }
+ },
+ "spread, N=300, repeat 3": {
+  "A": {
+   "hits": 99.22
+  },
+  "M": {
+   "hits": 78.12,
+   "hits 20-24": 97.97,
+   "hits 24-30": 89.8,
+   "hits 30-34": 47.02,
+   "sensitivity": 0.68,
+   "choice": 99.41,
+   "real frame 4": 99.41,
+   "hits, familiar positions": 88.14,
+   "hits, new positions": 68.34,
+   "median guess at 21, 23 ... 33 px": [21.5, 23.0, 25.0, 27.0, 28.0, 28.5, 29.8]
+  },
+  "S": {
+   "hits": 1.37
+  }
+ },
+ "upper half, N=300, repeat 1": {
+  "A": {
+   "hits": 99.22
+  },
+  "M": {
+   "hits": 81.84,
+   "hits 20-24": 94.59,
+   "hits 24-30": 87.24,
+   "hits 30-34": 64.29,
+   "sensitivity": 0.71,
+   "choice": 99.41,
+   "real frame 4": 99.61,
+   "hits, familiar positions": 86.17,
+   "hits, new positions": 77.61,
+   "median guess at 21, 23 ... 33 px": [21.0, 24.0, 26.0, 28.0, 28.5, 30.5, 30.5]
+  },
+  "S": {
+   "hits": 1.37
+  }
+ },
+ "beyond, N=300, repeat 1": {
+  "A": {
+   "hits": 98.44
+  },
+  "M": {
+   "hits": 45.9,
+   "hits 20-24": 82.43,
+   "hits 24-30": 34.18,
+   "hits 30-34": 27.38,
+   "sensitivity": 1.21,
+   "choice": 98.83,
+   "real frame 4": 99.8,
+   "hits, familiar positions": 54.94,
+   "hits, new positions": 37.07,
+   "median guess at 21, 23 ... 33 px": [21.0, 23.5, 25.5, 29.0, 30.8, 35.0, 35.2]
+  },
+  "S": {
+   "hits": 46.29
+  }
+ },
+ "upper half, N=300, repeat 2": {
+  "A": {
+   "hits": 98.05
+  },
+  "M": {
+   "hits": 87.3,
+   "hits 20-24": 95.95,
+   "hits 24-30": 92.35,
+   "hits 30-34": 73.81,
+   "sensitivity": 0.81,
+   "choice": 99.61,
+   "real frame 4": 99.8,
+   "hits, familiar positions": 90.91,
+   "hits, new positions": 83.78,
+   "median guess at 21, 23 ... 33 px": [21.5, 24.0, 26.0, 28.5, 29.5, 30.5, 31.0]
+  },
+  "S": {
+   "hits": 2.34
+  }
+ },
+ "beyond, N=300, repeat 2": {
+  "A": {
+   "hits": 98.44
+  },
+  "M": {
+   "hits": 42.38,
+   "hits 20-24": 81.76,
+   "hits 24-30": 33.16,
+   "hits 30-34": 18.45,
+   "sensitivity": 1.2,
+   "choice": 98.63,
+   "real frame 4": 99.8,
+   "hits, familiar positions": 56.92,
+   "hits, new positions": 28.19,
+   "median guess at 21, 23 ... 33 px": [21.0, 23.5, 26.5, 30.0, 32.2, 35.8, 35.2]
+  },
+  "S": {
+   "hits": 46.29
+  }
+ },
+ "upper half, N=300, repeat 3": {
+  "A": {
+   "hits": 99.22
+  },
+  "M": {
+   "hits": 86.72,
+   "hits 20-24": 97.3,
+   "hits 24-30": 92.86,
+   "hits 30-34": 70.24,
+   "sensitivity": 0.75,
+   "choice": 99.41,
+   "real frame 4": 99.61,
+   "hits, familiar positions": 92.49,
+   "hits, new positions": 81.08,
+   "median guess at 21, 23 ... 33 px": [21.5, 24.0, 26.0, 28.0, 29.0, 30.0, 31.0]
+  },
+  "S": {
+   "hits": 1.56
+  }
+ },
+ "beyond, N=300, repeat 3": {
+  "A": {
+   "hits": 99.02
+  },
+  "M": {
+   "hits": 44.14,
+   "hits 20-24": 83.78,
+   "hits 24-30": 33.67,
+   "hits 30-34": 21.43,
+   "sensitivity": 1.2,
+   "choice": 97.85,
+   "real frame 4": 99.41,
+   "hits, familiar positions": 55.34,
+   "hits, new positions": 33.2,
+   "median guess at 21, 23 ... 33 px": [20.5, 23.0, 26.5, 29.0, 31.0, 35.2, 36.2]
+  },
+  "S": {
+   "hits": 45.31
+  }
+ }
+}

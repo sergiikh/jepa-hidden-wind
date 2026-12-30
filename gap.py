@@ -77,8 +77,9 @@ def paint1(b, col, p, small, w=72):
 
 
 @torch.no_grad()
-def load(split, n):
-    P, A, S = make(split, n); out = []
+def load(split, n, first=None):
+    """Renders the split; with first, only its first games."""
+    P, A, S = make(split, n); n = first or n; P, A, S = P[:n], A[:n], {k: v[:n] for k, v in S.items()}; out = []
     for i in range(0, n, 64):
         b, col = backs(S, slice(i, i + 64)); out.append(paint(b, col, torch.tensor(P[i:i + 64], device=DEV).flatten(1, 2)).reshape(-1, 2, 5, 3, PX, PX).cpu())
     return torch.cat(out), torch.tensor(A), torch.tensor(P), S
@@ -133,13 +134,18 @@ def sigreg(z, m=1024):
     return (torch.trapezoid(((h.cos().mean(0) - w) ** 2 + h.sin().mean(0) ** 2) * w, t, dim=-1) * len(z)).mean()
 
 
-def train(kind, seed, data, steps, log, devs, bs=256, lr=1e-3, cap=2100):
+def train(kind, seed, data, steps, log, devs, bs=256, lr=1e-3, cap=2100, init=None, new=None, share=0.25):
     """direct: told the ball position in frames 3 and 4 (control). jepa: only predicts features of frames 3 and 4 (moves 0-1 and 1-2 can't be predicted).
-    jepa+diff: also describes the difference of neighbouring frames (simplified idea from MotionJEPA)."""
-    X, A, P, _ = data; torch.manual_seed(seed); net = Net().to(DEV); g = torch.Generator().manual_seed(seed); opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-3)
+    jepa+diff: also describes the difference of neighbouring frames (simplified idea from MotionJEPA).
+    init and new are used only by examples.py: start from saved weights, fill a share of every batch with a few new games (X, A, P)."""
+    X, A, P, _ = data; torch.manual_seed(seed); net = Net().to(DEV); g = torch.Generator().manual_seed(seed)
+    if init is not None: net.load_state_dict(init)
+    opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-3)
     sch = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: min(1, (i + 1) / 200) * 0.5 * (1 + math.cos(math.pi * min(1, i / steps)))); X, A, P = X.flatten(0, 1), A.flatten(0, 1), P.flatten(0, 1); t0 = time.time()
     for i in range(steps):
-        k = torch.randint(len(X), (bs,), generator=g); x, a, p = X[k.to(X.device)].to(DEV), A[k].to(DEV), P[k].to(DEV); z = net.encode(x); q = net.predict(z, a); L = {}
+        k = torch.randint(len(X), (bs,), generator=g); x, a, p = X[k.to(X.device)].to(DEV), A[k].to(DEV), P[k].to(DEV)
+        if new is not None: m = int(bs * share); q = torch.randint(len(new[0]), (m,), generator=g); x[:m], a[:m], p[:m] = new[0][q.to(DEV)], new[1][q].to(DEV), new[2][q].to(DEV)
+        z = net.encode(x); q = net.predict(z, a); L = {}
         if kind == "direct": L["position"] = (net.head(q) - (p[:, 3:] - C) / 50).square().mean()
         else:
             L["prediction"] = (q - z[:, 3:]).square().mean(); L["sigreg"] = 0.1 * torch.stack([sigreg(z[:, j]) for j in range(5)]).mean()
@@ -181,7 +187,8 @@ def score(v, P, S):
     Y = along(P, S); ok = np.abs(Y[:, :, [1, 4]] - S["door"][:, None, None]).max(-1) <= 32; hit = e <= 3
     lo, hi = np.percentile([hit[k].mean() for k in np.random.default_rng(0).integers(0, len(hit), (1000, len(hit)))], [2.5, 97.5])
     t = S["t"]; core = (t >= 24) & (t <= 30); g = np.arange(6, 48, 2); cur = [[a + 1, np.median(h[m]), *np.percentile(h[m], [10, 90])] for a in g if (m := (t >= a) & (t < a + 2)).any()]
-    return {"hits": 100 * hit.mean(), "hits 24-30": 100 * hit[core].mean() if core.any() else None, "hits 24-30, familiar positions": 100 * hit[ok & core[:, None]].mean() if (ok & core[:, None]).any() else None, "curve [strength, median guess, 10%, 90%]": cur, "interval": [100 * lo, 100 * hi], "median px": np.median(e), "sensitivity": np.polyfit(S["t"], h, 1)[0], "guessed/true strength": h.mean() / S["t"].mean(),
+    part = lambda a, b: 100 * hit[m].mean() if (m := (t >= a) & (t < b)).any() else None
+    return {"hits": 100 * hit.mean(), "hits 20-24": part(20, 24), "hits 30-34": part(30, 34), "hits 24-30": 100 * hit[core].mean() if core.any() else None, "hits 24-30, familiar positions": 100 * hit[ok & core[:, None]].mean() if (ok & core[:, None]).any() else None, "curve [strength, median guess, 10%, 90%]": cur, "interval": [100 * lo, 100 * hi], "median px": np.median(e), "sensitivity": np.polyfit(S["t"], h, 1)[0], "guessed/true strength": h.mean() / S["t"].mean(),
             "hits, familiar positions": 100 * hit[ok].mean() if ok.any() else None, "hits, new positions": 100 * hit[~ok].mean() if (~ok).any() else None}
 
 
